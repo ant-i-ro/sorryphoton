@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Belated Birthday</title>
+
+<style>
+body {
+    margin: 0;
+    background: #ffc0cb;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* Soft vignette */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.25));
+    pointer-events: none;
+}
+
+/* Glass card */
+.glass {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 800px;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+}
+.show { display: flex; }
+
+/* Text */
+h1 { font-size: 42px; color: #4b4bff; }
+h2 { color: #7a00cc; }
+p { font-size: 22px; color: #7a00cc; }
+
+/* Pulse */
+.pulse {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Smooth zoom breathing effect */
+.zoomSoft {
+    animation: zoomSoftAnim 4s ease-in-out infinite;
+}
+@keyframes zoomSoftAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Teddies */
+.teddy {
+    position: absolute;
+    width: 180px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+.yes { background:#4b4bff; color:white; }
+.no { background:white; color:#7a00cc; position:relative; }
+
+/* Hearts */
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 2s linear forwards;
+}
+@keyframes floatUp {
+    0% {opacity: 1; transform: translateY(0);}
+    100% {opacity: 0; transform: translateY(-200px);}
+}
+
+/* Falling petals */
+.petal {
+    position: fixed;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen show">
+    <img src="1.jpg" class="teddy" style="top:10%; left:5%;">
+    <img src="2.jpg" class="teddy" style="bottom:10%; right:5%;">
+    <div class="glass">
+        <h1>01 March 2026</h1>
+        <p class="pulse">The day I forgot something important.</p>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen">
+    <img src="3.jpg" class="teddy" style="top:15%; right:10%;">
+    <img src="4.jpg" class="teddy" style="bottom:10%; left:10%;">
+    <div class="glass">
+        <p>It wasn’t just a date.</p>
+        <p class="pulse">It was <b>your</b> date.</p>
+        <p>And I missed it.</p>
+    </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen">
+    <img src="5.jpg" class="teddy" style="top:20%; left:5%;">
+    <img src="6.jpg" class="teddy" style="bottom:10%; right:5%;">
+    <div class="glass">
+        <p class="zoomSoft">So this is me — not pretending it didn’t happen.</p>
+        <p class="zoomSoft">Not laughing it out.</p>
+        <p class="zoomSoft">Just fixing it properly.</p>
+    </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen">
+    <img src="9.jpg" class="teddy" style="top:5%; left:40%;">
+    <img src="10.jpg" class="teddy" style="bottom:5%; right:40%;">
+    <div class="glass">
+        <h1 class="pulse">Belated Happy Birthday, Photon.</h1>
+        <p>Not on time. But never careless.</p>
+        <p class="pulse">I’m lucky you exist.</p>
+        <h2 class="pulse">Will you please forgive me? 🥺🥺🥺</h2>
+        <button class="yes" onclick="forgive()">Yes</button>
+        <button class="no" id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+
+/* Screen logic */
+let screens=document.querySelectorAll(".screen");
+let index=0;
+let autoInterval;
+let finished=false;
+
+function showNextScreen(){
+    if(index<screens.length-1){
+        screens[index].classList.remove("show");
+        index++;
+        screens[index].classList.add("show");
+    } else {
+        finished=true;
+        clearInterval(autoInterval);
+    }
+}
+autoInterval=setInterval(showNextScreen,10000);
+document.addEventListener("click",()=>{ if(!finished) showNextScreen(); });
+
+/* Petals */
+for(let i=0;i<15;i++){
+    let petal=document.createElement("div");
+    petal.className="petal";
+    petal.innerHTML="🌸";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(petal);
+}
+
+/* Forgive */
+function forgive(){
+    finished=true;
+    clearInterval(autoInterval);
+    burstHearts();
+    setTimeout(()=>{
+        document.body.innerHTML=`
+        <div style="height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;background:#ffc0cb;">
+            <img src="11.jpg" style="width:260px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.3);margin-bottom:20px;animation:float 5s ease-in-out infinite;">
+            <div class="glass">
+                <h1 class="pulse">Thank you so much ❤️</h1>
+                <h2>Happy Birthday, Photon 🎂💙</h2>
+                <p>Countdown to the birthday I will NOT forget:</p>
+                <div id="countdown" style="font-size:28px;color:#4b4bff;margin-top:10px;"></div>
+            </div>
+        </div>`;
+        startCountdown();
+    },1000);
+}
+
+/* IST Countdown */
+function startCountdown(){
+    const target=new Date(Date.UTC(2027,2,0,18,30,0));
+    function update(){
+        const now=new Date();
+        const diff=target-now;
+        const d=Math.floor(diff/(1000*60*60*24));
+        const h=Math.floor((diff/(1000*60*60))%24);
+        const m=Math.floor((diff/(1000*60))%60);
+        const s=Math.floor((diff/1000)%60);
+        document.getElementById("countdown").innerHTML=
+        d+"d "+h+"h "+m+"m "+s+"s";
+    }
+    setInterval(update,1000);
+    update();
+}
+
+/* Hearts */
+function burstHearts(){
+    for(let i=0;i<40;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="0px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+/* Evil No */
+document.addEventListener("mouseover",e=>{
+    if(e.target.id==="noBtn"){
+        e.target.style.position="absolute";
+        e.target.style.left=Math.random()*80+"vw";
+        e.target.style.top=Math.random()*80+"vh";
+    }
+});
+
+</script>
+
+</body>
+</html>
